@@ -6,11 +6,10 @@ public class Solution extends VersionControl {
         int left = 1, right = n;
         while(left<right){
             int mid = left + (right-left)/2;
-            boolean check = isBadVersion(mid);
-            if(check) right = mid;
+            if(isBadVersion(mid)) right = mid;
             else left = mid+1;
         }
         if(isBadVersion(right)) return right;
-        return -1;
+        else return -1;
     }
 }
